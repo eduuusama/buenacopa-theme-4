@@ -1,0 +1,337 @@
+{%- if section.settings.product != blank -%}
+  {%- assign product = all_products[section.settings.product] -%}
+{%- else -%}
+  {%- assign product = false -%}
+{%- endif -%}
+
+<section id="comprar" class="product-showcase">
+  <div class="product-showcase__inner container-custom">
+    <div class="product-showcase__grid">
+
+      <!-- Image Gallery -->
+      <div class="product-gallery" id="product-gallery">
+        <div class="product-gallery__main">
+          {%- if product != blank -%}
+            {%- assign main_image = product.featured_image -%}
+            <img
+              id="product-main-image"
+              src="{{ main_image | img_url: '700x700', crop: 'center' }}"
+              alt="{{ main_image.alt | default: product.title }}"
+              class="product-gallery__main-img"
+              width="700"
+              height="700"
+              loading="lazy"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'product-gallery__placeholder' }}
+          {%- endif -%}
+        </div>
+
+        {%- if product != blank and product.images.size > 1 -%}
+          <div class="product-gallery__thumbs">
+            {%- for image in product.images limit: 5 -%}
+              <button
+                class="product-gallery__thumb {% if forloop.first %}is-active{% endif %}"
+                data-src="{{ image | img_url: '700x700', crop: 'center' }}"
+                data-alt="{{ image.alt | default: product.title }}"
+                aria-label="Ver imagen {{ forloop.index }}"
+              >
+                <img
+                  src="{{ image | img_url: '100x100', crop: 'center' }}"
+                  alt="{{ image.alt | default: product.title }}"
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                >
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info" id="product-info">
+
+        <!-- Logo -->
+        <div class="product-info__brand">
+          {% if section.settings.product_logo != blank %}
+            <img
+              src="{{ section.settings.product_logo | img_url: '240x' }}"
+              alt="{{ shop.name }}"
+              class="product-info__logo"
+              width="160"
+              height="48"
+              loading="lazy"
+            >
+          {% else %}
+            <h2 class="product-info__brand-name">{{ shop.name }}</h2>
+          {% endif %}
+          <p class="product-info__tagline">{{ section.settings.product_tagline | default: 'Bienestar Post-Fiesta' }}</p>
+        </div>
+
+        <!-- Stars -->
+        <div class="product-info__stars">
+          <div class="stars-row">
+            {% for i in (1..5) %}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            {% endfor %}
+          </div>
+          <span class="product-info__review-count">10,000+ mañanas sin cruda</span>
+        </div>
+
+        <!-- Description -->
+        <p class="product-info__desc">
+          {{ section.settings.product_description | default: 'Buenacopa ayuda a atacar la cruda de raíz previniendo sus síntomas para que despiertes listo para tener un gran día.' }}
+        </p>
+
+        <!-- Badges -->
+        <div class="product-badges">
+          <div class="product-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Ingredientes naturales</span>
+          </div>
+          <div class="product-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            <span>Sin cafeína ni azúcar</span>
+          </div>
+          <div class="product-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Envíos a todo México</span>
+          </div>
+        </div>
+
+        <!-- Variant / Size Selector -->
+        {%- if product != blank and product.variants.size > 1 -%}
+          <div class="variant-selector">
+            {%- for variant in product.variants -%}
+              <label
+                class="variant-option {% if forloop.first %}is-selected{% endif %} {% unless variant.available %}is-sold-out{% endunless %}"
+                data-variant-id="{{ variant.id }}"
+                data-price="{{ variant.price }}"
+                data-compare-at-price="{{ variant.compare_at_price }}"
+                data-available="{{ variant.available }}"
+              >
+                <input
+                  type="radio"
+                  name="variant"
+                  value="{{ variant.id }}"
+                  {% if forloop.first %}checked{% endif %}
+                  {% unless variant.available %}disabled{% endunless %}
+                  class="variant-option__radio"
+                >
+                {% unless variant.available %}
+                  <span class="variant-option__badge variant-option__badge--soldout">Agotado</span>
+                {% endunless %}
+                {%- if variant.metafields.custom.tag != blank -%}
+                  <span class="variant-option__badge variant-option__badge--tag">{{ variant.metafields.custom.tag }}</span>
+                {%- endif -%}
+                <div class="variant-option__radio-dot">
+                  <div class="variant-option__radio-fill"></div>
+                </div>
+                <div class="variant-option__content">
+                  <span class="variant-option__label">{{ variant.title }}</span>
+                  <div class="variant-option__price">
+                    {%- if variant.compare_at_price > variant.price -%}
+                      <s class="variant-option__compare-price">{{ variant.compare_at_price | money }}</s>
+                    {%- endif -%}
+                    <span class="variant-option__current-price">{{ variant.price | money }}</span>
+                  </div>
+                  {%- if variant.metafields.custom.subtitle != blank -%}
+                    <p class="variant-option__subtitle">{{ variant.metafields.custom.subtitle }}</p>
+                  {%- endif -%}
+                </div>
+              </label>
+            {%- endfor -%}
+          </div>
+        {%- elsif product != blank -%}
+          <!-- Single variant -->
+          <input type="hidden" id="selected-variant" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- endif -%}
+
+        <!-- Quantity + Add to Cart -->
+        <div class="product-atc-row">
+          <span class="product-atc-row__qty-label">Cantidad</span>
+          <div class="qty-selector">
+            <button class="qty-selector__btn" id="qty-minus" aria-label="Reducir cantidad">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <span class="qty-selector__val" id="qty-display">1</span>
+            <button class="qty-selector__btn" id="qty-plus" aria-label="Aumentar cantidad">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+
+          <!-- Desktop Add to Cart -->
+          <button
+            id="add-to-cart-btn"
+            class="btn-cta product-atc-btn"
+            data-product-handle="{{ product.handle }}"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Agregar al carrito
+          </button>
+        </div>
+
+        <!-- Checkout button -->
+        <button
+          id="buy-now-btn"
+          class="btn-buy-now"
+          data-product-handle="{{ product.handle }}"
+        >
+          Pagar
+        </button>
+
+        <!-- Marketplace Buttons -->
+        <div class="marketplace-buttons">
+          {%- assign amazon_url = section.settings.amazon_url | default: 'https://www.amazon.com.mx/stores/page/FDB18C6D-10B7-43A2-AA75-D935DEF10C38?channel=BOTONSITIOWEB' -%}
+          {%- assign ml_url = section.settings.mercadolibre_url | default: 'https://www.mercadolibre.com.mx/tienda/buenacopa' -%}
+
+          <a href="{{ amazon_url }}" target="_blank" rel="noopener noreferrer" class="marketplace-btn marketplace-btn--amazon">
+            {% if section.settings.amazon_button_img != blank %}
+              <img
+                src="{{ section.settings.amazon_button_img | img_url: '400x' }}"
+                alt="Comprar en Amazon"
+                class="marketplace-btn__img"
+                loading="lazy"
+                width="300"
+                height="60"
+              >
+            {% else %}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+              <span>amazon</span>
+            {% endif %}
+          </a>
+
+          <a href="{{ ml_url }}" target="_blank" rel="noopener noreferrer" class="marketplace-btn marketplace-btn--ml">
+            {% if section.settings.ml_button_img != blank %}
+              <img
+                src="{{ section.settings.ml_button_img | img_url: '400x' }}"
+                alt="Comprar en Mercado Libre"
+                class="marketplace-btn__img"
+                loading="lazy"
+                width="300"
+                height="60"
+              >
+            {% else %}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+              <span>mercado libre</span>
+            {% endif %}
+          </a>
+        </div>
+
+        <!-- Accordion Dropdowns -->
+        <div class="product-accordion">
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Modo de uso</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body" hidden>
+              <ul class="accordion-list">
+                <li>Toma 1 dosis (3 cápsulas) después de tu última copa</li>
+                <li>Hidrátate con un vaso grande de agua</li>
+                <li>Descansa y despierta listo para disfrutar tu día</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Ingredientes</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body" hidden>
+              <ul class="accordion-ingredient-list">
+                <li><strong>DHM:</strong> Acelera el metabolismo del alcohol y equilibra tus neurotransmisores</li>
+                <li><strong>L-Cisteína:</strong> Neutraliza las toxinas del alcohol y protege tu hígado</li>
+                <li><strong>Vitamina C:</strong> Antioxidante que combate el estrés en tus células y refuerza tus defensas cuando están más vulnerables</li>
+                <li><strong>Cúrcuma:</strong> Ayuda a disminuir la inflamación y apoya el bienestar general de tu cuerpo tras la celebración</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Información de envío</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body" hidden>
+              <p>Para que estés preparado cuando llegue la próxima celebración</p>
+              <p><strong>Envío Express (2-3 días):</strong> GRATIS por tiempo limitado<br>Porque tu próximo buen día está más cerca de lo que crees.</p>
+              <p><strong>Procesamiento el mismo día.</strong><br>Realiza tu pedido antes de la 1:00 p.m. (hora CDMX) y lo enviamos el mismo día.</p>
+              <p><em>Aplica únicamente en días hábiles – porque hasta nosotros necesitamos descansar.</em></p>
+              <p><strong>BUENACOPA. BUENOS DÍAS.</strong></p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /product-info -->
+    </div><!-- /grid -->
+  </div><!-- /container -->
+
+  <!-- Mobile Sticky CTA -->
+  <div class="mobile-sticky-cta" id="mobile-sticky-cta">
+    <button
+      id="mobile-atc-btn"
+      class="mobile-sticky-cta__btn"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Agregar al carrito
+    </button>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Producto"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_logo",
+      "label": "Logo oscuro del producto"
+    },
+    {
+      "type": "text",
+      "id": "product_tagline",
+      "label": "Tagline del producto",
+      "default": "Bienestar Post-Fiesta"
+    },
+    {
+      "type": "textarea",
+      "id": "product_description",
+      "label": "Descripción corta"
+    },
+    {
+      "type": "url",
+      "id": "amazon_url",
+      "label": "URL de Amazon"
+    },
+    {
+      "type": "image_picker",
+      "id": "amazon_button_img",
+      "label": "Imagen botón Amazon"
+    },
+    {
+      "type": "url",
+      "id": "mercadolibre_url",
+      "label": "URL de Mercado Libre"
+    },
+    {
+      "type": "image_picker",
+      "id": "ml_button_img",
+      "label": "Imagen botón Mercado Libre"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase"
+    }
+  ]
+}
+{% endschema %}

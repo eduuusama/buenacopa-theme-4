@@ -1,0 +1,87 @@
+<section id="faq" class="faq-section section-padding">
+  <div class="container-custom">
+    <div class="faq-section__heading-wrap">
+      <h2 class="faq-section__heading">{{ section.settings.heading | default: 'Preguntas frecuentes' }}</h2>
+    </div>
+
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq_item' -%}
+          <div class="faq-item" {{ block.shopify_attributes }}>
+            <button
+              class="faq-item__trigger"
+              aria-expanded="false"
+            >
+              <span class="faq-item__question">{{ block.settings.question }}</span>
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-item__body" hidden>
+              <p class="faq-item__answer">{{ block.settings.answer }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <!-- Fallback if no blocks -->
+      {%- if section.blocks.size == 0 -%}
+        {%- assign faqs = "¿Cómo funciona Buenacopa?|¿Cuándo debo tomarlo?|¿Tiene efectos secundarios?|¿Cuántas cápsulas trae cada sachet?|¿Si no me funciona?" | split: '|' -%}
+        {%- assign answers = "Buenacopa combina DHM y L-Cisteína para acelerar el metabolismo del alcohol y neutralizar toxinas mientras duermes. Toma 3 cápsulas antes de dormir y despierta sin cruda.|Toma las 3 cápsulas con un vaso de agua después de tu última copa, antes de dormir.|No. Buenacopa es un suplemento alimenticio con ingredientes naturales. No contiene cafeína, azúcar ni estimulantes. Es seguro para uso nocturno.|Cada sachet contiene 1 dosis completa de 3 cápsulas de 750mg cada una (2.25g total).|Si no sientes la diferencia, te devolvemos tu dinero. Sin preguntas." | split: '|' -%}
+        {%- for q in faqs -%}
+          <div class="faq-item">
+            <button class="faq-item__trigger" aria-expanded="false">
+              <span class="faq-item__question">{{ q }}</span>
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-item__body" hidden>
+              <p class="faq-item__answer">{{ answers[forloop.index0] }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Preguntas frecuentes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Pregunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Respuesta"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "faq_item", "settings": { "question": "¿Cómo funciona Buenacopa?", "answer": "<p>Buenacopa combina DHM y L-Cisteína para acelerar el metabolismo del alcohol y neutralizar toxinas mientras duermes. Toma 3 cápsulas antes de dormir y despierta sin cruda.</p>" } },
+        { "type": "faq_item", "settings": { "question": "¿Cuándo debo tomarlo?", "answer": "<p>Toma las 3 cápsulas con un vaso de agua después de tu última copa, antes de dormir.</p>" } },
+        { "type": "faq_item", "settings": { "question": "¿Tiene efectos secundarios?", "answer": "<p>No. Buenacopa es un suplemento alimenticio con ingredientes naturales. No contiene cafeína, azúcar ni estimulantes. Es seguro para uso nocturno.</p>" } },
+        { "type": "faq_item", "settings": { "question": "¿Cuántas cápsulas trae cada sachet?", "answer": "<p>Cada sachet contiene 1 dosis completa de 3 cápsulas de 750mg cada una (2.25g total).</p>" } },
+        { "type": "faq_item", "settings": { "question": "¿Si no me funciona?", "answer": "<p>Si no sientes la diferencia, te devolvemos tu dinero. Sin preguntas.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

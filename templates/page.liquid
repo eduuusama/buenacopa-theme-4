@@ -1,0 +1,18 @@
+<section class="page-template section-padding">
+  <div class="container-custom page-template__inner">
+    <h1 class="page-template__title">{{ page.title }}</h1>
+    <div class="page-template__content rte">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-template__title { font-family: var(--font-display); font-weight: 900; font-size: clamp(2rem, 4vw, 3rem); color: var(--color-fg); margin-bottom: 2rem; }
+  .page-template__content { color: var(--color-muted); line-height: 1.8; max-width: 48rem; }
+  .rte h2, .rte h3 { font-family: var(--font-display); font-weight: 700; color: var(--color-fg); margin: 1.5rem 0 0.75rem; }
+  .rte p + p { margin-top: 1rem; }
+  .rte a { color: var(--color-accent); text-decoration: underline; }
+  .rte ul, .rte ol { padding-left: 1.5rem; margin: 1rem 0; }
+  .rte li + li { margin-top: 0.5rem; }
+</style>

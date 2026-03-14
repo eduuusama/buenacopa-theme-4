@@ -1,0 +1,37 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Buenacopa",
+    "theme_version": "1.0.0",
+    "theme_author": "Buenacopa",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "General",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "social_image",
+        "label": "Imagen para redes sociales (OG image)"
+      }
+    ]
+  },
+  {
+    "name": "Analytics",
+    "settings": [
+      {
+        "type": "text",
+        "id": "ga4_id",
+        "label": "Google Analytics 4 ID",
+        "placeholder": "G-XXXXXXXXXX"
+      },
+      {
+        "type": "text",
+        "id": "meta_pixel_id",
+        "label": "Meta Pixel ID",
+        "placeholder": "123456789012345"
+      }
+    ]
+  }
+]

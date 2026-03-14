@@ -1,0 +1,154 @@
+<section class="hero-section" style="background-color:#FDFDFC">
+  <div class="container-custom">
+    <div class="hero-grid">
+
+      <!-- Left: Text -->
+      <div class="hero-text">
+        <div class="hero-text__inner">
+          <h1 class="hero-heading">
+            <span class="hero-heading--line1">{{ section.settings.heading_line1 | default: 'La fiesta sigue.' }}</span>
+            <br>
+            <span class="hero-heading--accent">{{ section.settings.heading_line2 | default: 'La cruda no.' }}</span>
+          </h1>
+          <p class="hero-subheading">
+            {{ section.settings.subheading | default: 'Bienestar post-fiesta. Celebra hoy. Conquista mañana.' }}
+          </p>
+          <a href="#comprar" class="btn-cta hero-cta">
+            {{ section.settings.cta_text | default: 'Comprar ahora' }}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="hero-cta__arrow"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <p class="hero-guarantee">
+            {{ section.settings.guarantee_text | default: 'Envío gratis y 30 días de garantía.<br>Si no te funciona, te reembolsamos tu dinero.' }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Image -->
+      <div class="hero-image-wrap">
+        {% if section.settings.hero_image != blank %}
+          <img
+            src="{{ section.settings.hero_image | img_url: '600x600' }}"
+            srcset="{{ section.settings.hero_image | img_url: '400x400' }} 400w,
+                    {{ section.settings.hero_image | img_url: '600x600' }} 600w,
+                    {{ section.settings.hero_image | img_url: '900x900' }} 900w"
+            sizes="(max-width: 1023px) 300px, 576px"
+            alt="{{ section.settings.hero_image.alt | default: shop.name }}"
+            class="hero-image"
+            width="576"
+            height="576"
+            fetchpriority="high"
+            loading="eager"
+          >
+        {% else %}
+          <div class="hero-image-placeholder">
+            {{ 'product-1' | placeholder_svg_tag: 'hero-image-placeholder__svg' }}
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Social Proof Bar -->
+  <div class="social-proof-bar">
+    <!-- Mobile: marquee -->
+    <div class="social-proof-bar__marquee" aria-hidden="true">
+      <div class="social-proof-bar__track">
+        {%- for i in (1..2) -%}
+          <div class="social-proof-bar__group">
+            <div class="social-proof-bar__item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" class="social-proof-bar__icon"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              <span class="social-proof-bar__bold">10,000+</span>
+              <span class="social-proof-bar__label">Mañanas sin cruda</span>
+            </div>
+            <div class="social-proof-bar__item">
+              <div class="social-proof-bar__stars">{% for i in (1..5) %}<svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% endfor %}</div>
+              <span class="social-proof-bar__bold">4.8/5</span>
+              <span class="social-proof-bar__label">Rating promedio</span>
+            </div>
+            <div class="social-proof-bar__item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" class="social-proof-bar__icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span class="social-proof-bar__bold">✓ Ingredientes</span>
+              <span class="social-proof-bar__label">seguros y probados</span>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <!-- Desktop: static -->
+    <div class="social-proof-bar__desktop container-custom">
+      <div class="social-proof-bar__grid">
+        <div class="social-proof-bar__cell">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <div>
+            <p class="social-proof-bar__stat">10,000+</p>
+            <p class="social-proof-bar__stat-label">Mañanas sin cruda</p>
+          </div>
+        </div>
+        <div class="social-proof-bar__cell">
+          <div class="social-proof-bar__stars">{% for i in (1..5) %}<svg width="16" height="16" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% endfor %}</div>
+          <div>
+            <p class="social-proof-bar__stat">4.8/5</p>
+            <p class="social-proof-bar__stat-label">Rating promedio</p>
+          </div>
+        </div>
+        <div class="social-proof-bar__cell">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <p class="social-proof-bar__stat">✓ Ingredientes</p>
+            <p class="social-proof-bar__stat-label">seguros y probados</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Imagen principal (sachet/producto)"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Título línea 1",
+      "default": "La fiesta sigue."
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Título línea 2 (acento)",
+      "default": "La cruda no."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subtítulo",
+      "default": "Bienestar post-fiesta. Celebra hoy. Conquista mañana."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texto del botón CTA",
+      "default": "Comprar ahora"
+    },
+    {
+      "type": "richtext",
+      "id": "guarantee_text",
+      "label": "Texto de garantía",
+      "default": "<p>Envío gratis y 30 días de garantía.<br>Si no te funciona, te reembolsamos tu dinero.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

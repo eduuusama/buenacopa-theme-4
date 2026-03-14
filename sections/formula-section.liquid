@@ -1,0 +1,181 @@
+<section id="formula" class="formula-section section-padding">
+  <!-- Background images -->
+  <div class="formula-section__bg" aria-hidden="true">
+    {% if section.settings.bg_mobile != blank %}
+      <img
+        src="{{ section.settings.bg_mobile | img_url: '900x' }}"
+        alt=""
+        class="formula-section__bg-img formula-section__bg-img--mobile"
+        loading="lazy"
+        width="768"
+        height="1024"
+      >
+    {% endif %}
+    {% if section.settings.bg_desktop != blank %}
+      <img
+        src="{{ section.settings.bg_desktop | img_url: '1920x' }}"
+        alt=""
+        class="formula-section__bg-img formula-section__bg-img--desktop"
+        loading="lazy"
+        width="1920"
+        height="1080"
+      >
+    {% endif %}
+    {% if section.settings.bg_mobile == blank and section.settings.bg_desktop == blank %}
+      <div class="formula-section__bg-fallback"></div>
+    {% endif %}
+  </div>
+
+  <div class="container-custom formula-section__content">
+    <div class="formula-section__heading-wrap">
+      <h2 class="formula-section__heading">
+        {{ section.settings.heading | default: 'La fórmula que previene la cruda' }}
+      </h2>
+    </div>
+
+    <div class="formula-cards">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient_card' -%}
+          <div class="formula-card" {{ block.shopify_attributes }}>
+            {% if block.settings.icon != blank %}
+              <div class="formula-card__icon">
+                <img
+                  src="{{ block.settings.icon | img_url: '112x112' }}"
+                  alt="{{ block.settings.name }}"
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                >
+              </div>
+            {% endif %}
+            <div>
+              <h3 class="formula-card__name">{{ block.settings.name }}</h3>
+              {%- if block.settings.scientific_name != blank -%}
+                <p class="formula-card__scientific">{{ block.settings.scientific_name }}</p>
+              {%- endif -%}
+            </div>
+            <p class="formula-card__desc">{{ block.settings.description }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <!-- Fallback cards if no blocks defined -->
+      {%- if section.blocks.size == 0 -%}
+        <div class="formula-card">
+          <div class="formula-card__icon-placeholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <div>
+            <h3 class="formula-card__name">DHM</h3>
+            <p class="formula-card__scientific">Dihidromiricetina</p>
+          </div>
+          <p class="formula-card__desc">Acelera el metabolismo del alcohol desde el cerebro. Reduce la ansiedad post-fiesta. Protege tu hígado.</p>
+        </div>
+        <div class="formula-card">
+          <div class="formula-card__icon-placeholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h3 class="formula-card__name">L-Cisteína</h3>
+          </div>
+          <p class="formula-card__desc">Neutraliza toxinas. Refuerza tus defensas. Disminuye náuseas y dolor de cabeza.</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Bottom tagline -->
+    <div class="formula-tagline">
+      <div class="formula-tagline__divider">
+        <span class="formula-tagline__line"></span>
+        <span class="formula-tagline__dot"></span>
+        <span class="formula-tagline__line"></span>
+      </div>
+      <p class="formula-tagline__text">
+        {{ section.settings.tagline | default: 'Doble ataque, una sola misión: Que la cruda no llegue, y amanezcas bien.' }}
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formula Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_mobile",
+      "label": "Imagen de fondo (móvil)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_desktop",
+      "label": "Imagen de fondo (escritorio)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "La fórmula que previene la cruda"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline inferior",
+      "default": "Doble ataque, una sola misión: Que la cruda no llegue, y amanezcas bien."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient_card",
+      "name": "Ingrediente",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Ícono"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nombre",
+          "default": "DHM"
+        },
+        {
+          "type": "text",
+          "id": "scientific_name",
+          "label": "Nombre científico",
+          "default": "Dihidromiricetina"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descripción",
+          "default": "Acelera el metabolismo del alcohol desde el cerebro."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formula Section",
+      "blocks": [
+        {
+          "type": "ingredient_card",
+          "settings": {
+            "name": "DHM",
+            "scientific_name": "Dihidromiricetina",
+            "description": "Acelera el metabolismo del alcohol desde el cerebro. Reduce la ansiedad post-fiesta. Protege tu hígado."
+          }
+        },
+        {
+          "type": "ingredient_card",
+          "settings": {
+            "name": "L-Cisteína",
+            "description": "Neutraliza toxinas. Refuerza tus defensas. Disminuye náuseas y dolor de cabeza."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,78 @@
+<section class="cart-page section-padding">
+  <div class="container-custom cart-page__inner">
+    <h1 class="cart-page__title">Tu carrito</h1>
+
+    {% if cart.item_count == 0 %}
+      <div class="cart-page__empty">
+        <p>Tu carrito está vacío.</p>
+        <a href="{{ routes.root_url }}" class="btn-cta">Seguir comprando</a>
+      </div>
+    {% else %}
+      <div class="cart-page__grid">
+        <div class="cart-page__items">
+          {% for item in cart.items %}
+            <div class="cart-page__item">
+              <img src="{{ item.image | img_url: '120x120', crop: 'center' }}" alt="{{ item.title }}" class="cart-page__item-img" loading="lazy" width="80" height="80">
+              <div class="cart-page__item-info">
+                <p class="cart-page__item-title">{{ item.product.title }}{% if item.variant.title != 'Default Title' %} — {{ item.variant.title }}{% endif %}</p>
+                <p class="cart-page__item-price">{{ item.price | money }}</p>
+                <div class="cart-page__item-actions">
+                  <form action="{{ routes.cart_change_url }}" method="post">
+                    <input type="hidden" name="id" value="{{ item.key }}">
+                    <input type="hidden" name="quantity" value="{{ item.quantity | minus: 1 }}">
+                    <button type="submit" class="cart-item__qty-btn">–</button>
+                  </form>
+                  <span class="cart-item__qty">{{ item.quantity }}</span>
+                  <form action="{{ routes.cart_change_url }}" method="post">
+                    <input type="hidden" name="id" value="{{ item.key }}">
+                    <input type="hidden" name="quantity" value="{{ item.quantity | plus: 1 }}">
+                    <button type="submit" class="cart-item__qty-btn">+</button>
+                  </form>
+                  <form action="{{ routes.cart_change_url }}" method="post">
+                    <input type="hidden" name="id" value="{{ item.key }}">
+                    <input type="hidden" name="quantity" value="0">
+                    <button type="submit" class="cart-item__remove">Eliminar</button>
+                  </form>
+                </div>
+              </div>
+              <p class="cart-page__item-line-price">{{ item.line_price | money }}</p>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-page__summary">
+          <div class="cart-page__subtotal">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="cart-page__shipping">Envío gratis a todo México</p>
+          <form action="{{ routes.checkout }}" method="post">
+            <button type="submit" class="btn-cta cart-page__checkout-btn">Pagar</button>
+          </form>
+          <a href="{{ routes.root_url }}" class="cart-page__continue">Seguir comprando</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .cart-page__title { font-family: var(--font-display); font-weight: 900; font-size: 2rem; color: var(--color-fg); margin-bottom: 2rem; }
+  .cart-page__empty { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; color: var(--color-muted); }
+  .cart-page__grid { display: grid; gap: 2rem; }
+  @media (min-width: 768px) { .cart-page__grid { grid-template-columns: 1fr 320px; } }
+  .cart-page__items { display: flex; flex-direction: column; gap: 1rem; }
+  .cart-page__item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--color-border); border-radius: var(--radius-xl); }
+  .cart-page__item-img { width: 80px; height: 80px; border-radius: var(--radius-md); object-fit: cover; }
+  .cart-page__item-info { flex: 1; }
+  .cart-page__item-title { font-weight: 600; color: var(--color-fg); font-size: 0.9rem; }
+  .cart-page__item-price { color: var(--color-muted); font-size: 0.85rem; margin-top: 0.25rem; }
+  .cart-page__item-actions { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+  .cart-page__item-line-price { font-weight: 700; color: var(--color-fg); }
+  .cart-page__summary { background: rgba(255,255,255,0.03); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; height: fit-content; }
+  .cart-page__subtotal { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.125rem; color: var(--color-fg); }
+  .cart-page__shipping { font-size: 0.85rem; color: var(--color-accent); }
+  .cart-page__checkout-btn { width: 100%; }
+  .cart-page__continue { text-align: center; color: var(--color-muted); font-size: 0.875rem; text-decoration: underline; }
+  .cart-page__continue:hover { color: var(--color-fg); }
+</style>

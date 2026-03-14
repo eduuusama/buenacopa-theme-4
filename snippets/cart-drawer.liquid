@@ -1,0 +1,31 @@
+<!-- Cart Drawer Overlay -->
+<div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+<!-- Cart Drawer -->
+<div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrito">
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title">Tu carrito</h2>
+    <button id="cart-close" class="cart-drawer__close" aria-label="Cerrar carrito">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div id="cart-drawer-body" class="cart-drawer__body">
+    <div id="cart-empty" class="cart-drawer__empty" style="display:none">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Tu carrito está vacío</p>
+    </div>
+    <div id="cart-items" class="cart-drawer__items"></div>
+  </div>
+
+  <div id="cart-footer" class="cart-drawer__footer" style="display:none">
+    <div class="cart-drawer__subtotal">
+      <span>Subtotal</span>
+      <span id="cart-subtotal">$0</span>
+    </div>
+    <p class="cart-drawer__shipping-note">Envío gratis a todo México</p>
+    <a id="cart-checkout-btn" href="/checkout" class="btn-cta cart-drawer__checkout-btn">
+      Pagar
+    </a>
+  </div>
+</div>

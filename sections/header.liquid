@@ -1,0 +1,83 @@
+<header class="site-header" id="site-header">
+  <div class="container-custom header-inner">
+
+    <!-- Logo -->
+    <a href="{{ routes.root_url }}" class="header-logo">
+      {% if section.settings.logo != blank %}
+        <img
+          src="{{ section.settings.logo | img_url: '240x' }}"
+          alt="{{ shop.name }}"
+          class="header-logo__img"
+          width="120"
+          height="32"
+          loading="eager"
+        >
+      {% else %}
+        <span class="header-logo__text">{{ shop.name }}</span>
+      {% endif %}
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" aria-label="Navegación principal">
+      <a href="#formula" class="header-nav__link">Fórmula</a>
+      <a href="#como-usarlo" class="header-nav__link">Cómo Usarlo</a>
+      <a href="#faq" class="header-nav__link">FAQ</a>
+
+      <!-- Cart Icon -->
+      <button class="header-cart-btn" id="cart-open-btn" aria-label="Abrir carrito">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="header-cart-count" id="cart-count" aria-label="artículos en el carrito">0</span>
+      </button>
+
+      <a href="#comprar" class="btn-cta header-nav__cta">Comprar</a>
+    </nav>
+
+    <!-- Mobile Right -->
+    <div class="header-mobile-right">
+      <button class="header-cart-btn" id="cart-open-btn-mobile" aria-label="Abrir carrito">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="header-cart-count" id="cart-count-mobile">0</span>
+      </button>
+      <button class="header-hamburger" id="mobile-menu-toggle" aria-label="Menú" aria-expanded="false">
+        <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="header-mobile-nav" id="mobile-nav" aria-label="Navegación móvil" aria-hidden="true">
+    <div class="container-custom header-mobile-nav__inner">
+      <a href="#formula" class="header-mobile-nav__link">Fórmula</a>
+      <a href="#como-usarlo" class="header-mobile-nav__link">Cómo Usarlo</a>
+      <a href="#faq" class="header-mobile-nav__link">FAQ</a>
+      <a href="#comprar" class="btn-cta header-mobile-nav__cta">Comprar</a>
+    </div>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

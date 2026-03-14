@@ -1,0 +1,169 @@
+<section id="como-usarlo" class="how-it-works section-padding">
+  <div class="container-custom">
+    <div class="how-it-works__heading-wrap">
+      <h2 class="how-it-works__heading">{{ section.settings.heading | default: 'Tu ritual en 3 pasos' }}</h2>
+    </div>
+
+    <div class="how-it-works__steps" id="steps-container">
+      <!-- Vertical connector line -->
+      <div class="how-it-works__connector-line" aria-hidden="true"></div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          {%- assign image_on_right = block.settings.image_align == 'right' -%}
+          <div class="how-it-works__step {% if image_on_right %}how-it-works__step--right{% else %}how-it-works__step--left{% endif %}" {{ block.shopify_attributes }}>
+
+            <!-- Connector dot -->
+            <div class="how-it-works__dot" aria-hidden="true">
+              <div class="how-it-works__dot-inner"></div>
+            </div>
+
+            <!-- Text side -->
+            <div class="how-it-works__text {% if image_on_right %}how-it-works__text--right{% else %}how-it-works__text--left{% endif %}">
+              <span class="how-it-works__number">{{ block.settings.step_number | default: forloop.index0 | prepend: '0' | slice: -2, 2 }}</span>
+              <h3 class="how-it-works__step-title">{{ block.settings.title }}</h3>
+              <p class="how-it-works__step-text">{{ block.settings.description }}</p>
+            </div>
+
+            <!-- Image side -->
+            <div class="how-it-works__img-wrap">
+              {% if block.settings.image != blank %}
+                <img
+                  src="{{ block.settings.image | img_url: '700x525', crop: 'center' }}"
+                  alt="{{ block.settings.title }}"
+                  class="how-it-works__img"
+                  loading="lazy"
+                  width="600"
+                  height="450"
+                >
+              {% else %}
+                <div class="how-it-works__img-placeholder">
+                  {{ 'lifestyle-1' | placeholder_svg_tag }}
+                </div>
+              {% endif %}
+            </div>
+
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <!-- Fallback steps if no blocks defined -->
+      {%- if section.blocks.size == 0 -%}
+        <div class="how-it-works__step how-it-works__step--right">
+          <div class="how-it-works__dot"><div class="how-it-works__dot-inner"></div></div>
+          <div class="how-it-works__text how-it-works__text--right">
+            <span class="how-it-works__number">01</span>
+            <h3 class="how-it-works__step-title">Celebra tu noche</h3>
+            <p class="how-it-works__step-text">Disfruta de forma responsable. Buenacopa está diseñado para acompañar tus mejores noches.</p>
+          </div>
+          <div class="how-it-works__img-wrap"><div class="how-it-works__img-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</div></div>
+        </div>
+        <div class="how-it-works__step how-it-works__step--left">
+          <div class="how-it-works__dot"><div class="how-it-works__dot-inner"></div></div>
+          <div class="how-it-works__text how-it-works__text--left">
+            <span class="how-it-works__number">02</span>
+            <h3 class="how-it-works__step-title">Toma tus 3 cápsulas antes de dormir</h3>
+            <p class="how-it-works__step-text">Con un vaso de agua, después de tu última copa. Buenacopa actúa mientras duermes.</p>
+          </div>
+          <div class="how-it-works__img-wrap"><div class="how-it-works__img-placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</div></div>
+        </div>
+        <div class="how-it-works__step how-it-works__step--right">
+          <div class="how-it-works__dot"><div class="how-it-works__dot-inner"></div></div>
+          <div class="how-it-works__text how-it-works__text--right">
+            <span class="how-it-works__number">03</span>
+            <h3 class="how-it-works__step-title">Despierta y conquista tu día</h3>
+            <p class="how-it-works__step-text">Sin cruda, sin náuseas, sin dolor de cabeza. Tu mañana es tuya.</p>
+          </div>
+          <div class="how-it-works__img-wrap"><div class="how-it-works__img-placeholder">{{ 'lifestyle-3' | placeholder_svg_tag }}</div></div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How It Works",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Tu ritual en 3 pasos"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Paso",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Número",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título del paso"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descripción"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen"
+        },
+        {
+          "type": "select",
+          "id": "image_align",
+          "label": "Imagen a la derecha o izquierda",
+          "options": [
+            { "value": "right", "label": "Derecha" },
+            { "value": "left", "label": "Izquierda" }
+          ],
+          "default": "right"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How It Works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "title": "Celebra tu noche",
+            "description": "Disfruta de forma responsable. Buenacopa está diseñado para acompañar tus mejores noches.",
+            "image_align": "right"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "title": "Toma tus 3 cápsulas antes de dormir",
+            "description": "Con un vaso de agua, después de tu última copa. Buenacopa actúa mientras duermes.",
+            "image_align": "left"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "title": "Despierta y conquista tu día",
+            "description": "Sin cruda, sin náuseas, sin dolor de cabeza. Tu mañana es tuya.",
+            "image_align": "right"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

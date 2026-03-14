@@ -1,0 +1,38 @@
+<section class="brand-banner">
+  {% if section.settings.banner_image != blank %}
+    <img
+      src="{{ section.settings.banner_image | img_url: '1920x' }}"
+      srcset="{{ section.settings.banner_image | img_url: '768x' }} 768w,
+              {{ section.settings.banner_image | img_url: '1280x' }} 1280w,
+              {{ section.settings.banner_image | img_url: '1920x' }} 1920w"
+      sizes="100vw"
+      alt="{{ section.settings.banner_image.alt | default: shop.name }}"
+      class="brand-banner__img"
+      loading="lazy"
+      width="1920"
+      height="540"
+    >
+  {% else %}
+    <div class="brand-banner__fallback">
+      <p class="brand-banner__fallback-text">BUENACOPA. BUENOS DÍAS.</p>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Brand Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Imagen del banner"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Banner"
+    }
+  ]
+}
+{% endschema %}

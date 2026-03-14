@@ -1,0 +1,78 @@
+<section class="available-in">
+  <div class="container-custom available-in__inner">
+    <h2 class="available-in__heading">{{ section.settings.heading | default: 'También disponible en:' }}</h2>
+    <div class="available-in__logos">
+      {%- if section.settings.amazon_url != blank -%}
+        <a href="{{ section.settings.amazon_url }}" target="_blank" rel="noopener noreferrer" class="available-in__logo-link">
+          {% if section.settings.amazon_logo != blank %}
+            <img
+              src="{{ section.settings.amazon_logo | img_url: '400x' }}"
+              alt="Comprar en Amazon"
+              class="available-in__logo-img"
+              loading="lazy"
+              width="288"
+              height="96"
+            >
+          {% else %}
+            <span class="available-in__logo-text">Amazon</span>
+          {% endif %}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.ml_url != blank -%}
+        <a href="{{ section.settings.ml_url }}" target="_blank" rel="noopener noreferrer" class="available-in__logo-link">
+          {% if section.settings.ml_logo != blank %}
+            <img
+              src="{{ section.settings.ml_logo | img_url: '400x' }}"
+              alt="Comprar en Mercado Libre"
+              class="available-in__logo-img"
+              loading="lazy"
+              width="288"
+              height="96"
+            >
+          {% else %}
+            <span class="available-in__logo-text">Mercado Libre</span>
+          {% endif %}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Available In",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "También disponible en:"
+    },
+    {
+      "type": "url",
+      "id": "amazon_url",
+      "label": "URL de Amazon"
+    },
+    {
+      "type": "image_picker",
+      "id": "amazon_logo",
+      "label": "Logo de Amazon"
+    },
+    {
+      "type": "url",
+      "id": "ml_url",
+      "label": "URL de Mercado Libre"
+    },
+    {
+      "type": "image_picker",
+      "id": "ml_logo",
+      "label": "Logo de Mercado Libre"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Available In"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,113 @@
+<footer class="site-footer">
+  <div class="container-custom site-footer__inner">
+    <div class="site-footer__grid">
+
+      <!-- Brand column -->
+      <div class="site-footer__brand">
+        <a href="{{ routes.root_url }}" class="site-footer__logo-link">
+          {% if section.settings.footer_logo != blank %}
+            <img
+              src="{{ section.settings.footer_logo | img_url: '200x' }}"
+              alt="{{ shop.name }}"
+              class="site-footer__logo"
+              width="100"
+              height="28"
+              loading="lazy"
+            >
+          {% else %}
+            <span class="site-footer__shop-name">{{ shop.name }}</span>
+          {% endif %}
+        </a>
+        <p class="site-footer__tagline">{{ section.settings.tagline | default: 'Bienestar post-fiesta. Celebra hoy, conquista mañana.' }}</p>
+        <div class="site-footer__social">
+          {%- if section.settings.instagram_url != blank -%}
+            <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="site-footer__social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.facebook_url != blank -%}
+            <a href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="site-footer__social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Producto column -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__col-heading">Producto</h3>
+        <ul class="site-footer__links">
+          <li><a href="#formula" class="site-footer__link">Fórmula</a></li>
+          <li><a href="#comprar" class="site-footer__link">Comprar</a></li>
+          <li><a href="#como-usarlo" class="site-footer__link">Cómo Usarlo</a></li>
+        </ul>
+      </div>
+
+      <!-- Soporte column -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__col-heading">Soporte</h3>
+        <ul class="site-footer__links">
+          <li><a href="#faq" class="site-footer__link">FAQ</a></li>
+          <li><a href="{{ pages['envios'].url | default: '#' }}" class="site-footer__link">Envíos</a></li>
+          <li><a href="{{ routes.contact_url }}" class="site-footer__link">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal column -->
+      <div class="site-footer__col">
+        <h3 class="site-footer__col-heading">Legal</h3>
+        <ul class="site-footer__links">
+          <li><a href="{{ pages['politicas'].url | default: '/pages/politicas' }}" class="site-footer__link">Políticas</a></li>
+          <li><a href="{{ pages['aviso-privacidad'].url | default: '/pages/aviso-privacidad' }}" class="site-footer__link">Privacidad</a></li>
+          <li><a href="{{ pages['aviso-legal'].url | default: '#' }}" class="site-footer__link">Aviso Legal</a></li>
+        </ul>
+      </div>
+
+    </div><!-- /grid -->
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">
+        {{ section.settings.copyright | default: '© 2025 Buenacopa. Todos los derechos reservados. Este producto no está destinado a diagnosticar, tratar, curar o prevenir ninguna enfermedad.' }}
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Logo del footer"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Bienestar post-fiesta. Celebra hoy, conquista mañana."
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "URL de Instagram"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "URL de Facebook"
+    },
+    {
+      "type": "textarea",
+      "id": "copyright",
+      "label": "Texto de copyright"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}

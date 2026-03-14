@@ -1,0 +1,24 @@
+{
+  "general": {
+    "shop_name": "Buenacopa",
+    "cart": {
+      "title": "Carrito",
+      "empty": "Tu carrito está vacío",
+      "checkout": "Pagar",
+      "subtotal": "Subtotal"
+    },
+    "currency": {
+      "format": "${{amount}}"
+    }
+  },
+  "products": {
+    "add_to_cart": "Agregar al carrito",
+    "sold_out": "Agotado",
+    "buy_now": "Pagar",
+    "quantity": "Cantidad"
+  },
+  "404": {
+    "title": "Página no encontrada",
+    "subtext": "La página que buscas no existe."
+  }
+}

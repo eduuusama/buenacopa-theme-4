@@ -1,0 +1,174 @@
+<section class="ugc-section section-padding">
+  <div class="ugc-section__heading container-custom">
+    <h2 class="ugc-section__title">
+      <span class="ugc-section__title--primary">{{ section.settings.heading_primary | default: 'Lo que dicen quienes ya lo probaron' }}</span>
+      <span class="ugc-section__title--white">{{ section.settings.heading_secondary | default: '(y no tuvieron cruda)' }}</span>
+    </h2>
+  </div>
+
+  <!-- Desktop: grid -->
+  <div class="ugc-grid container-custom">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'video_testimonial' -%}
+        <div class="ugc-card" {{ block.shopify_attributes }}>
+          <div class="ugc-card__media">
+            {%- if block.settings.video_url != blank -%}
+              <video
+                class="ugc-card__video"
+                src="{{ block.settings.video_url }}"
+                loop
+                muted
+                playsinline
+                preload="metadata"
+              ></video>
+            {%- elsif block.settings.thumbnail != blank -%}
+              <img
+                src="{{ block.settings.thumbnail | img_url: '400x711', crop: 'center' }}"
+                alt="{{ block.settings.name }}"
+                class="ugc-card__thumbnail"
+                loading="lazy"
+                width="400"
+                height="711"
+              >
+            {%- else -%}
+              <div class="ugc-card__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+            {%- endif -%}
+            <div class="ugc-card__overlay" aria-hidden="true"></div>
+            {%- if block.settings.video_url != blank -%}
+              <button class="ugc-card__play-btn" aria-label="Reproducir/Pausar video de {{ block.settings.name }}">
+                <svg class="ugc-play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg class="ugc-pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+            {%- endif -%}
+          </div>
+          <div class="ugc-card__info">
+            <p class="ugc-card__name">{{ block.settings.name }}</p>
+            <p class="ugc-card__quote">"{{ block.settings.quote }}"</p>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <!-- Fallback if no blocks -->
+    {%- if section.blocks.size == 0 -%}
+      {%- for i in (1..4) -%}
+        <div class="ugc-card ugc-card--placeholder">
+          <div class="ugc-card__media">
+            <div class="ugc-card__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+            <div class="ugc-card__overlay" aria-hidden="true"></div>
+          </div>
+          <div class="ugc-card__info">
+            <p class="ugc-card__name">Testimonio</p>
+            <p class="ugc-card__quote">"Funciona increíble, lo recomiendo al 100%"</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <!-- Mobile: horizontal scroll -->
+  <div class="ugc-scroll-wrap">
+    <div class="ugc-scroll-track">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'video_testimonial' -%}
+          <div class="ugc-card ugc-card--scroll">
+            <div class="ugc-card__media">
+              {%- if block.settings.video_url != blank -%}
+                <video
+                  class="ugc-card__video"
+                  src="{{ block.settings.video_url }}"
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+              {%- elsif block.settings.thumbnail != blank -%}
+                <img
+                  src="{{ block.settings.thumbnail | img_url: '400x711', crop: 'center' }}"
+                  alt="{{ block.settings.name }}"
+                  class="ugc-card__thumbnail"
+                  loading="lazy"
+                  width="400"
+                  height="711"
+                >
+              {%- else -%}
+                <div class="ugc-card__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+              {%- endif -%}
+              <div class="ugc-card__overlay" aria-hidden="true"></div>
+              {%- if block.settings.video_url != blank -%}
+                <button class="ugc-card__play-btn" aria-label="Reproducir/Pausar video de {{ block.settings.name }}">
+                  <svg class="ugc-play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <svg class="ugc-pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </button>
+              {%- endif -%}
+            </div>
+            <div class="ugc-card__info">
+              <p class="ugc-card__name">{{ block.settings.name }}</p>
+              <p class="ugc-card__quote">"{{ block.settings.quote }}"</p>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "UGC / Videos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_primary",
+      "label": "Título (color primario)",
+      "default": "Lo que dicen quienes ya lo probaron"
+    },
+    {
+      "type": "text",
+      "id": "heading_secondary",
+      "label": "Título (blanco)",
+      "default": "(y no tuvieron cruda)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_testimonial",
+      "name": "Testimonio en video",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nombre"
+        },
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "Cita"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "URL del video (CDN / hosted video URL)",
+          "info": "Sube tu video a los archivos del tema o usa una URL directa de mp4."
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail (si no hay video)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UGC Section",
+      "blocks": [
+        { "type": "video_testimonial", "settings": { "name": "Gustavo", "quote": "Funciona increíble, lo recomiendo al 100%" } },
+        { "type": "video_testimonial", "settings": { "name": "Gerardo", "quote": "Le regalé a mis amigos y ya todos lo usan" } },
+        { "type": "video_testimonial", "settings": { "name": "La Norteña", "quote": "Amanecí como si no hubiera tomado nada" } },
+        { "type": "video_testimonial", "settings": { "name": "Viri", "quote": "No salgo de fiesta sin mi Buenacopa" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

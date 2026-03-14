@@ -1,0 +1,102 @@
+<section class="reviews-section section-padding">
+  <div class="container-custom">
+    {%- if section.settings.judgeme_product_id != blank -%}
+      <!-- Judge.me widget -->
+      <div
+        class="jdgm-widget jdgm-review-widget jdgm-outside-widget"
+        data-id="{{ section.settings.judgeme_product_id }}"
+        data-product-title="{{ section.settings.judgeme_product_title | default: shop.name }}"
+      ></div>
+    {%- else -%}
+      <!-- Placeholder review cards -->
+      <div class="reviews-section__heading">
+        <h2>{{ section.settings.heading | default: 'Lo que dicen nuestros clientes' }}</h2>
+      </div>
+      <div class="reviews-placeholder-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'review' -%}
+            <div class="review-card" {{ block.shopify_attributes }}>
+              <div class="review-card__stars">
+                {%- for i in (1..5) -%}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {%- endfor -%}
+              </div>
+              <p class="review-card__text">{{ block.settings.review_text }}</p>
+              <p class="review-card__author">— {{ block.settings.author }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% if section.settings.judgeme_product_id != blank %}
+  <script>
+    (function() {
+      var SHOP = {{ shop.permanent_domain | json }};
+      var jdgmSrc = 'https://cdn.judge.me/assets/widget.js';
+      if (!document.querySelector('script[src="' + jdgmSrc + '"]')) {
+        var s = document.createElement('script');
+        s.src = jdgmSrc;
+        s.async = true;
+        s.onload = function() {
+          if (window.jdgm && window.jdgm.customWidgetsInit) window.jdgm.customWidgetsInit();
+        };
+        document.head.appendChild(s);
+      } else if (window.jdgm && window.jdgm.customWidgetsInit) {
+        setTimeout(function() { window.jdgm.customWidgetsInit(); }, 300);
+        setTimeout(function() { window.jdgm.customWidgetsInit(); }, 1500);
+      }
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Reviews / Judge.me",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título (cuando no hay Judge.me)",
+      "default": "Lo que dicen nuestros clientes"
+    },
+    {
+      "type": "text",
+      "id": "judgeme_product_id",
+      "label": "Judge.me: Product ID (Shopify product ID)",
+      "info": "Pega el ID numérico del producto de Shopify para activar el widget de Judge.me. Ej: 7970084028605"
+    },
+    {
+      "type": "text",
+      "id": "judgeme_product_title",
+      "label": "Judge.me: Nombre del producto",
+      "default": "Buenacopa"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Reseña manual",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Autor"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Texto de la reseña"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews"
+    }
+  ]
+}
+{% endschema %}

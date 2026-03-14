@@ -1,0 +1,16 @@
+<section class="error-page section-padding">
+  <div class="container-custom error-page__inner">
+    <h1 class="error-page__heading">404</h1>
+    <p class="error-page__subheading">Página no encontrada</p>
+    <p class="error-page__body">Lo sentimos, la página que buscas no existe.</p>
+    <a href="{{ routes.root_url }}" class="btn-cta">Volver al inicio</a>
+  </div>
+</section>
+
+<style>
+  .error-page { text-align: center; min-height: 60vh; display: flex; align-items: center; }
+  .error-page__inner { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .error-page__heading { font-family: var(--font-display); font-weight: 900; font-size: 8rem; color: var(--color-accent); line-height: 1; }
+  .error-page__subheading { font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: var(--color-fg); }
+  .error-page__body { color: var(--color-muted); font-size: 1.125rem; }
+</style>
